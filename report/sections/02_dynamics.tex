@@ -1,38 +1,34 @@
-\section{Mechanical Model}
-\begin{center}\begin{tabular}{llll}\ParamHeader
-$J_l$ & Link inertia & $\Jlink$ kg m$^2$ & Calculated; assumed geometry\\
-$J_m$ & Rotor inertia & $\Jrotor$ kg m$^2$ & Legacy; unverified\\
-$\tau_m$ & Motor torque & N m & Prescribed input\\
-$\tau_{ext}$ & External load torque & N m & Positive with $\theta_l$\\
+\section{Link, Gear and Friction Modules}
+\begin{center}\begin{tabular}{llll}\params
+$m=\rho Lwh$ & $0.0372$ & kg & Calculated\\
+$l_c=L/2$ & $0.075$ & m & Calculated\\
+$J_l$ & $2.8024\times10^{-4}$ & kg m$^2$ & Calculated geometry\\
+$J_m$ & $8.5\times10^{-8}$ & kg m$^2$ & Legacy motor parameter\\
+$J_g$ & $4.0\times10^{-8}$ & kg m$^2$ & Gear catalog, input side\\
+$N$ & $69255/208\approx332.9567$ & -- & GP 22 C, nominal 333:1\\
+$B_m$ & $5\times10^{-6}$ & N m s/rad & Existing model assumption\\
+$B_g$ & $0$ & N m s/rad & Load-side gear friction off\\
 \bottomrule\end{tabular}\end{center}
 \[
-T=\frac12 J_l\dot\theta_l^2+\frac12 J_m(N\dot\theta_l)^2,
-\qquad J_{eq}=J_l+N^2J_m
+J_l=\frac{m}{12}(L^2+w^2)+ml_c^2,\qquad
+J=J_l+N^2(J_m+J_g)=0.0141378\ \mathrm{kg\,m^2}
 \]
 \[
-\boxed{J_{eq}\ddot\theta_l=N\tau_m+\tau_{ext}}
+\omega_m=N\omega_l,\qquad\theta_m=N\theta_l,
+\qquad\tau_{l,m}=N\tau_m
+\]
+\moduleimage{module_gear}{35mm}
+\[
+\tau_{f,m}=B_m\omega_m,
+\qquad N\tau_{f,m}=N^2B_m\omega_l
 \]
 \[
-\boxed{\frac{\Theta_l(s)}{T_m(s)}=\frac{N}{J_{eq}s^2}},
-\qquad
-\frac{\Theta_l(s)}{T_{ext}(s)}=\frac{1}{J_{eq}s^2}
+B=N^2B_m+B_g=0.554301\ \mathrm{N\,m\,s/rad}
 \]
-\textbf{Boundary:} Motor torque is ideal. Electrical dynamics and actuator limits are not yet represented.
+\begin{center}\includegraphics[trim=700bp 0 0 0,clip,height=48mm]{figures/module_friction.png}\end{center}
 \[
-\text{150 mm design geometry}\ \not\Rightarrow\ \text{verified legacy inertia}
+\boxed{J\ddot\theta+B\dot\theta=N\tau_m+mgl_c\sin\theta-r_e}
 \]
+\tagline{Friction:} Viscous motor friction is active; Coulomb and breakaway parameters are zero. No extra $N^2$ block is required in the implemented friction path.
+\tagline{Gear idealization:} $\eta_{model}=1$. Catalog maximum efficiency 49\%, backlash and operating losses are not simulated. Catalog source: maxon GP 22 C, March 2025, pp. 421--422.
 
-\subsection*{Rectangular Link Geometry}
-\begin{center}\begin{tabular}{llll}\ParamHeader
-$L$ & Length & $0.150$ m & Agreed target\\
-$w,h$ & Width, thickness & $0.020,0.010$ m & Assumed\\
-$\rho$ & Density & $1240$ kg m$^{-3}$ & Assumed solid PLA\\
-$m$ & Mass & $0.0372$ kg & Calculated\\
-$l_c$ & COM distance & $0.075$ m & Calculated\\
-\bottomrule\end{tabular}\end{center}
-\[
-m=\rho Lwh,\qquad
-I_{zz,c}=\frac{m}{12}(L^2+w^2),\qquad
-I_{zz,p}=I_{zz,c}+m(L/2)^2
-\]
-\textbf{Axis:} Length along X; joint about Z. Real print mass and inertia remain unverified.

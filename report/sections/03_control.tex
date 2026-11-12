@@ -1,26 +1,28 @@
-\section{Control Design Interface}
-\begin{center}\begin{tabular}{llll}\ParamHeader
-$\omega_i$ & Current-loop bandwidth & TBD / rad s$^{-1}$ & Pending limits\\
-$\omega_v$ & Speed-loop bandwidth & TBD / rad s$^{-1}$ & Pending design\\
-$K_t$ & Torque constant & TBD / N m A$^{-1}$ & Verify motor variant\\
-$R,L_a$ & Resistance, inductance & TBD / $\Omega$, H & Verify motor variant\\
+\section{Motor and Cascaded Controller Modules}
+\begin{center}\begin{tabular}{llll}\params
+$R$ & $5.3$ & $\Omega$ & Legacy motor parameter\\
+$L_a$ & $0.14\times10^{-3}$ & H & Legacy motor parameter\\
+$K_t$ & $9.32\times10^{-3}$ & N m/A & Legacy motor parameter\\
+$K_e$ & $1/(1020\,2\pi/60)$ & V s/rad & Legacy motor parameter\\
+$V_{lim}$ & $24$ & V & Voltage saturation\\
+$\tau_{l,lim}$ & $1.8$ & N m & Continuous gear rating\\
+$\tau_{m,lim}$ & $1.8/N=0.005406$ & N m & Provisional command limit\\
 \bottomrule\end{tabular}\end{center}
-\textbf{Planned topology:} Current PI; load-speed PI; load-position P.
 \[
-L_a\dot i+Ri+K_eN\dot\theta_l=v,\qquad \tau_m=K_ti
+L_a\dot i=v-Ri-K_e\omega_m,\qquad\tau_m=K_t i
+\]
+\begin{center}\includegraphics[trim=0 0 385bp 0,clip,height=65mm]{figures/module_motor.png}\end{center}
+\[
+e_x=\theta_r-\theta_l,\quad
+\omega_r=\operatorname{sat}_{[-2,2]}(K_xe_x),\quad e_v=\omega_r-\omega_l
 \]
 \[
-P_i(s)=\frac{1}{L_as+R},\qquad
-C_i(s)=\frac{\omega_i(L_as+R)}{s}
+\tau_{cmd}=K_{pv}e_v+K_{iv}\int e_v\,dt,\qquad
+i_r=\frac{\operatorname{sat}_{[-\tau_{m,lim},\tau_{m,lim}]}(\tau_{cmd}+\tau_{ff})}{K_t}
 \]
-\[
-P_v(s)=\frac{N}{J_{eq}s}
-\quad\text{(motor-torque input, load-speed output)}
-\]
-\textbf{Status:} Equations are design interfaces, not implemented controllers.
-No numerical gains are approved. Finite current-loop bandwidth and saturation require verification.
-\[
-\theta_m-\theta_s\rightarrow0,\qquad
-\tau_h+\tau_e\rightarrow0
-\]
-\textbf{Bilateral stage:} Differential/common modes and DOB follow single-axis validation.
+\moduleimage{module_control}{37mm}
+\tagline{Reported experiment:} Saved position-output speed clamp $\pm2$ rad/s; added rate limiter removed after excessive position overshoot.
+\tagline{Limits:} $2$ rad/s implies about $6359$ motor rpm; gear catalog continuous input limit is $8000$ rpm ($2.52$ load rad/s). Exact motor continuous/peak torque is unverified. Speed PI anti-windup is off; current PI uses back-calculation.
+\tagline{Provenance:} Images show the latest saved model. Speed PI output limit is $\pm G1.tauMax/G1.N$; position P output limit is $\pm2$ rad/s.
+
+

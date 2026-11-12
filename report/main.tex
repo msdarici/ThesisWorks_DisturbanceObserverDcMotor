@@ -1,16 +1,23 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=22mm]{geometry}
-\usepackage{amsmath,amssymb,booktabs,tikz,graphicx}
-\usetikzlibrary{positioning,arrows.meta}
-\input{parameters}
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tikz,graphicx,xcolor,array}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\definecolor{accent}{RGB}{22,74,102}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\tagline}[1]{{\small\color{accent}\textbf{#1}}}
+\newcommand{\params}{\toprule Symbol & Value & Unit & Status\\\midrule}
+\newcommand{\moduleimage}[2]{\IfFileExists{figures/#1.png}{\begin{center}\includegraphics[width=\linewidth,height=#2,keepaspectratio]{figures/#1.png}\end{center}}{\begin{center}\fbox{\parbox[c][30mm][c]{.9\linewidth}{\centering\detokenize{#1}: insert subsystem screenshot}}\end{center}}}
 \begin{document}
-\begin{center}\Large One-DOF Teleoperation: Horizontal Baseline\\[3mm]\normalsize Model and Control Design Notebook\end{center}
 \input{sections/01_system}
 \clearpage\input{sections/02_dynamics}
 \clearpage\input{sections/03_control}
-\clearpage\input{sections/04_verification}
 \clearpage\input{sections/05_bandwidth}
 \clearpage\input{sections/06_contact}
+\clearpage\input{sections/09_time_results}
+\clearpage\input{sections/07_contact_results}
+\clearpage\input{sections/08_simscape}
 \end{document}
 
 

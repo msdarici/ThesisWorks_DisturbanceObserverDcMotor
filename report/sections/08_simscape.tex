@@ -1,0 +1,40 @@
+\section{Simscape Assembly and Screenshot Slots}
+\tagline{Prescribed-angle visualization; not yet an independent torque-driven plant validation.}
+\[
+\theta_l\longrightarrow
+\text{Simulink--PS Converter [rad]}
+\longrightarrow q_{joint}
+\]
+\begin{center}\begin{tabular}{p{.37\linewidth}p{.55\linewidth}}
+\toprule Block & Configuration\\\midrule
+World / Mechanism Configuration & Gravity $[0,0,-g]$ m/s$^2$\\
+Transform A: World to Joint & Rotation about $+X$: $+90^\circ$; translation none\\
+Revolute Joint & Local $+Z$ aligns with world $-Y$\\
+Transform B: Joint to Body & Rotation about $+X$: $-90^\circ$\\
+Transform B translation & Base-frame $[0,l_c,0]$ m\\
+Brick Solid dimensions & $[w,h,L]$ m in body coordinates\\
+Brick Solid inertia & Density $\rho=1240$ kg/m$^3$; derived mass $m=0.0372$ kg\\
+Actuation & Motion: Provided by Input; torque: Automatically Computed\\
+Simulink--PS Converter & Input rad; second-order input filtering\\
+\bottomrule\end{tabular}\end{center}
+\[
+R_A=R_X(\pi/2),\quad R_B=R_X(-\pi/2),\quad
+\mathbf r_c=R_A R_Z(\theta)[0,l_c,0]^T
+=[-l_c\sin\theta,0,l_c\cos\theta]^T
+\]
+\tagline{Axis check:} $\theta=0$: upright. Small positive $\theta$: tip moves toward $-X$.
+Transforms connect B to upstream and F to downstream.
+\begin{center}\fbox{\parbox[c][47mm][c]{.92\linewidth}{\centering
+SIMSCAPE SCREENSHOT A\\[2mm]
+Insert Mechanics Explorer: world axes visible, $\theta=0$ upright.\\
+Suggested filename: \texttt{figures/simscape\_zero.png}
+}}\end{center}
+\begin{center}\fbox{\parbox[c][47mm][c]{.92\linewidth}{\centering
+SIMSCAPE SCREENSHOT B\\[2mm]
+Insert positive-angle pose with wall marker at $\pi/2+0.1$ rad.\\
+Suggested filename: \texttt{figures/simscape\_contact.png}
+}}\end{center}
+\tagline{Torque-driven extension:} Remove prescribed motion; apply load torque and sense $q,\omega$. Add reflected motor/gear inertia $N^2(J_m+J_g)$ without duplicating the link inertia already represented by the Solid.
+\tagline{Files:} \texttt{Main.m} loads \texttt{components/*\_parameters.m}; the report remains modular in \texttt{sections/}. Archived reduced-model results are excluded from this review.
+
+

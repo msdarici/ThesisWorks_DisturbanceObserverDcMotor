@@ -1,0 +1,14 @@
+\section{Simulink Time-Domain Results}
+\tagline{Latest saved Model.slx; fresh 12 s simulation. Same time axis for all signals.}
+\[
+\theta_r=\{\pi/2,\pi,3\pi/2,2\pi\}\ \mathrm{rad},
+\qquad \Delta t=3\ \mathrm{s}
+\]
+\[
+|\omega_r|\leq2\ \mathrm{rad/s},\qquad
+|\tau_{cmd}|\leq1.8/N\ \mathrm{N\,m},\qquad
+\theta_w=\pi/2+0.1
+\]
+\moduleimage{simulation_tracking}{180mm}
+\tagline{Readout:} Contact prevents further position tracking; the resulting position error is expected under torque saturation. Compare motor torque only with motor-side command. Gear output and wall resistance are load-side torques.
+\tagline{Data:} Direct Simulink signal logging; no synthetic time traces. CSV: \texttt{figures/simulation\_tracking.csv}. Full-rate logging is retained in \texttt{work/time\_traces.mat}.

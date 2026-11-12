@@ -1,0 +1,40 @@
+\section{Observed Contact Balance and Progress}
+\tagline{Live-session Scope observations; rounded values, not a newly rerun trace.}
+\begin{center}\begin{tabular}{llll}\params
+$\theta_w$ & $1.670796$ & rad & Wall setting\\
+$\theta_l$ & $\approx2.036$ & rad & Reported settled angle\\
+$\tau_{l,m}$ & $\approx1.800$ & N m & Reported drive torque\\
+$r_e$ & $\approx1.824$ & N m & Reported wall torque\\
+\bottomrule\end{tabular}\end{center}
+\[
+\delta=2.036-1.670796=0.365204\ \mathrm{rad}
+\]
+\[
+r_{spring}=5(0.365204)=1.82602\ \mathrm{N\,m}
+\]
+\[
+\tau_g=0.0372(9.81)(0.075)\sin(2.036)
+\approx0.02446\ \mathrm{N\,m}
+\]
+\[
+\dot\theta\simeq\ddot\theta\simeq0
+\quad\Rightarrow\quad
+\boxed{r_e\simeq\tau_{l,m}+\tau_g=1.82446\ \mathrm{N\,m}}
+\]
+\tagline{Interpretation:} Torque-limited static balance with finite penetration. Agreement is consistent with rounded reported measurements; settling speed must also be near zero.
+\tagline{Time traces:} See the preceding fresh Simulink simulation page.
+\begin{center}\begin{tabular}{p{.55\linewidth}p{.35\linewidth}}
+\toprule Module / experiment & Status\\\midrule
+Motor electrical dynamics and cascaded control & Existing model inspected\\
+Motor/load-side gear and friction conventions & Equations reconciled\\
+Speed PI correction using $N^2B_m$ & Parameter file updated\\
+Speed / torque saturation and contact & Live-session result reported\\
+Simscape prescribed-motion visualization & User assembled; visual slot below\\
+DOB disturbance estimation & Not implemented\\
+RFOB contact estimation and bilateral control & Not implemented\\
+\bottomrule\end{tabular}\end{center}
+\[
+\text{Next: }\quad \hat\tau_d=Q(s)\left[N\tau_m-J_ns\omega_l\right]
+\]
+\tagline{Next-stage test:} Estimate first with compensation disabled. Total disturbance includes friction, gravity and contact; it is not equal to contact torque alone.
+

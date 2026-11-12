@@ -26,6 +26,10 @@ run(fullfile(thesisRoot,'components','environment_parameters.m'));
 
 %% Kontrolcu parametreleri tanimlaniyor
 run(fullfile(thesisRoot,'components','controller_parameters.m'));
+
+%% RFOB parametreleri tanimlaniyor
+run(fullfile(thesisRoot,'components','rfob_parameters.m'));
+
 clear thesisRoot
 
 

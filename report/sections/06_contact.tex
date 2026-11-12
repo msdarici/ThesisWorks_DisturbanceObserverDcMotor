@@ -1,18 +1,49 @@
-\section{Unilateral Angular Contact}
-\begin{center}\begin{tabular}{llll}\ParamHeader
-$\theta_w$ & Wall angle & $\pi/2$ rad & Test setting\\
-$K_e$ & Angular stiffness & $0.5$ N m/rad & Exploratory\\
-$\zeta_e$ & Contact damping scale & $0.7$ & Heuristic\\
-$D_e$ & Angular damping & $2\zeta_e\sqrt{JK_e}$ & Calculated\\
+\section{Unilateral Angular Wall Module}
+\begin{center}\begin{tabular}{llll}\params
+$\theta_w$ & $\pi/2+0.1=1.670796$ & rad & Experiment setting\\
+$K_w$ (\texttt{Wall.Ke}) & $5$ & N m/rad & Selected virtual stiffness\\
+$\zeta_w$ & $0.7$ & -- & Contact damping heuristic\\
+$D_w$ (\texttt{Wall.De}) & $2\zeta_w\sqrt{JK_w}=0.372223$ & N m s/rad & Derived setting\\
 \bottomrule\end{tabular}\end{center}
 \[
 \delta=\theta_l-\theta_w,\qquad
-r_e=\begin{cases}0&\delta\leq0\\
-\max(0,K_e\delta+D_e\omega_l)&\delta>0
-\end{cases},\qquad \tau_e=-r_e
+r_e=\begin{cases}
+0,&\delta\leq0\\
+\max(0,K_w\delta+D_w\omega_l),&\delta>0
+\end{cases},
+\qquad\boxed{\tau_e=-r_e}
 \]
-\textbf{Connection:} Subtract $r_e$ at the load-side torque sum.
-The wall neither acts before contact nor pulls during separation.
-\textbf{Scope:} Angular virtual wall, not planar geometric contact.
-The damping estimate excludes existing viscous friction and active control.
-\textbf{First test:} Single target change from $\theta_w-0.05$ to $\theta_w+0.05$ rad.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=7mm,box/.style={draw,align=center,font=\small,minimum height=10mm}]
+\node[box] (d) {$\theta_l-\theta_w$\\$\delta$};
+\node[box,right=of d] (k) {$K_w\delta+D_w\omega_l$};
+\node[box,right=of k] (s) {$\max(0,\cdot)$};
+\node[box,right=of s] (g) {Gate\\$\delta>0$};
+\node[box,right=of g] (o) {$r_e\geq0$};
+\draw[->] (d)--(k);\draw[->] (k)--(s);\draw[->] (s)--(g);\draw[->] (g)--(o);
+\end{tikzpicture}
+\end{center}
+\tagline{Ports:} Load angle [rad], load speed [rad/s], resistance [N m].
+Subtract resistance at the load-side mechanical sum. No gear multiplier on $r_e$.
+\begin{center}\begin{tabular}{rrrrr}
+\toprule
+$\delta$ [rad] & $\theta_l$ [deg] & $r_e(\omega=-1)$ & $r_e(0)$ & $r_e(+1)$ [N m]\\\midrule
+$0$ & $95.73$ & $0$ & $0$ & $0$\\
+$0.05$ & $98.59$ & $0$ & $0.250$ & $0.622$\\
+$0.10$ & $101.46$ & $0.128$ & $0.500$ & $0.872$\\
+$0.20$ & $107.19$ & $0.628$ & $1.000$ & $1.372$\\
+$0.365204$ & $116.65$ & $1.454$ & $1.826$ & $2.198$\\
+$0.50$ & $124.38$ & $2.128$ & $2.500$ & $2.872$\\
+\bottomrule\end{tabular}\end{center}
+\tagline{Finite-domain maxima:}
+\[
+0\leq\delta\leq0.5,\quad |\omega|\leq1
+\ \Rightarrow\ 0\leq r_e\leq2.8723\ \mathrm{N\,m}
+\]
+\[
+0\leq\delta\leq0.5,\quad |\omega|\leq3
+\ \Rightarrow\ 0\leq r_e\leq3.6167\ \mathrm{N\,m}
+\]
+\tagline{No global wall-torque maximum:} The spring is unbounded with penetration. The gear rating does not clip contact torque. $D_w$ is not a closed-loop damping guarantee.
+\moduleimage{contact_curves}{55mm}
+
