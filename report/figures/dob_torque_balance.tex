@@ -1,0 +1,18 @@
+\begin{center}
+\begin{tikzpicture}[>=Stealth,
+  block/.style={draw=accent,rounded corners=2pt,fill=accent!6,minimum width=28mm,minimum height=9mm},
+  sum/.style={draw=accent,circle,minimum size=7mm,inner sep=0pt},
+  signal/.style={->,semithick}]
+\node[block] (current) at (-2.25,0) {$K_t i$};
+\node[block] (speed) at (2.25,0) {$J_{n,m}\dot q_m$};
+\node[block] (lowpass) at (-2.25,-1.45) {$\dfrac{g_{\mathrm{DOB}}}{s+g_{\mathrm{DOB}}}$};
+\node[block] (inertia) at (2.25,-1.45) {$\dfrac{s\,g_{\mathrm{DOB}}}{s+g_{\mathrm{DOB}}}$};
+\node[sum] (sum) at (0,-2.85) {$\Sigma$};
+\node (output) at (0,-3.85) {$\hat d_m=-\hat\tau_{d,m}$};
+\draw[signal] (current) -- (lowpass);
+\draw[signal] (speed) -- (inertia);
+\draw[signal] (lowpass.south) |- node[pos=.88,above] {$+$} (sum.west);
+\draw[signal] (inertia.south) |- node[pos=.88,above] {$-$} (sum.east);
+\draw[signal] (sum) -- (output);
+\end{tikzpicture}
+\end{center}

@@ -1,0 +1,53 @@
+\section{Bilateral Control}
+\subsection{Implemented Position--Torque Feedback}
+The master angle drives the slave position loop. The slave sends its positive
+wall-resistance estimate back to the master. Operator torque acts directly at
+the master joint.
+\[
+\theta_s^{\rm ref}=\theta_m,
+\qquad
+\tau_{{\rm motor},m}^{\rm ref}=-\frac{0.25}{N_m}\hat r_e.
+\]
+\moduleimage{1_MasterSlaveModel_1217_15112026}{90mm}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,box/.style={draw,rounded corners,minimum width=28mm,minimum height=15mm,align=center}]
+\node[box] (m) {Master\\current loop};
+\node[box,right=64mm of m] (s) {Slave\\position cascade};
+\draw[->] ([yshift=3mm]m.east)--node[above]{$\theta_m$ (rad)}([yshift=3mm]s.west);
+\draw[<-] ([yshift=-3mm]m.east)--node[below]{$\hat r_e$ (N m), scaled by $-0.25/N_m$}([yshift=-3mm]s.west);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Four-Channel Extension}
+Use signed external joint torques $\tau_h$ and $\tau_e=-r_e$, both positive
+in the positive joint direction. Exchange a motion signal and an estimated
+interaction torque in each direction.
+\begin{center}
+\begin{tabular}{lll}\toprule
+Direction & Motion & Interaction torque \\ \midrule
+Master $\to$ slave & $\theta_m,\omega_m$ & $\hat\tau_h$ \\
+Slave $\to$ master & $\theta_s,\omega_s$ & $\hat\tau_e$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For the proposed zero-delay controller, form the differential motion
+and common torque terms, then distribute the acceleration references.
+\[
+a_d=-K_p(\theta_m-\theta_s)-K_v(\omega_m-\omega_s),\qquad
+a_c=-K_f(\hat\tau_h+\hat\tau_e),
+\]
+\[
+a_m^{\rm ref}=\tfrac12(a_c+a_d),\qquad
+a_s^{\rm ref}=\tfrac12(a_c-a_d),\qquad
+\tau_{{\rm motor},j}^{\rm ref}
+=\frac{J_{n,j}a_j^{\rm ref}+\hat d_j}{N_j},
+\quad j\in\{m,s\}.
+\]
+The torque command enters each local current loop through its torque-to-current
+conversion. A subsequent delay experiment applies $T_{ms}$ and $T_{sm}$ to the
+remote signals in their respective directions. The present simulation uses two
+channels with zero communication delay.
+\par\small A. E. Baran, \emph{Disturbance Observer Based Bilateral Control Systems},
+Sabanc\i{} University, 2010, Section 2.2 and Chapter 3.
+See Section~\ref{sec:architecture} for the top-level Simulink model.

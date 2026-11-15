@@ -1,25 +1,86 @@
 \section{Pole Cancellation and Bandwidth}
+The PI zero is at $-K_i/K_p$. Match it to the nominal plant pole:
+\[
+\frac{K_{ii}}{K_{pi}}=\frac{R}{L_a},
+\qquad
+\frac{K_{iv}}{K_{pv}}=\frac{B}{J}.
+\]
+The remaining integrator sets the ideal loop gain $\omega_\star/s$.
+For current, $K_{pi}=L_a\omega_i$ and $K_{ii}=R\omega_i$.
+The position loop uses proportional gain $K_x$.
 \begin{center}\begin{tabular}{llll}\params
 $\omega_i$ & $5000(2\pi)=31415.9$ & rad/s & Retained nominal target\\
 $\omega_v$ & $500(2\pi)=3141.59$ & rad/s & Retained nominal target\\
 $K_x$ & $2\pi=6.2832$ & s$^{-1}$ & Position P gain\\
 $K_{pv},K_{iv}$ & $0.133396,\ 5.23007$ & N m s/rad, N m/rad & Load-speed / motor-torque PI\\
 \bottomrule\end{tabular}\end{center}
-\[
-P_i=\frac1{L_as+R},\quad C_i=\frac{\omega_i(L_as+R)}s,\quad
+\begin{equation}
+P_i=\frac{1}{L_as+R}
+\end{equation}
+\tagline{Current plant:} The armature circuit is represented by its electrical impedance.
+
+\begin{equation}
+C_i=\frac{\omega_i(L_as+R)}{s}
+\end{equation}
+\tagline{Current controller:} This compensator cancels the nominal electrical pole and sets the current-loop target.
+
+\begin{equation}
 T_i=\frac{\omega_i}{s+\omega_i}
-\]
+\end{equation}
+\tagline{Current loop:} The resulting nominal closed-loop current response is first order.
+
+\begin{equation}
+P_v=\frac{N}{Js+B}
+\end{equation}
+\tagline{Speed plant:} The motor torque is reflected to the load through the gear ratio $N$.
+
+\begin{equation}
+C_v=\frac{\omega_v(Js+B)}{Ns}
+\end{equation}
+\tagline{Speed controller:} The speed PI compensator cancels the nominal mechanical pole.
+
+\begin{equation}
+\boxed{K_{pv}=\frac{J\omega_v}{N},\qquad K_{iv}=\frac{B\omega_v}{N}}
+\end{equation}
+\tagline{Speed gains:} These gains place the nominal speed-loop target at $\omega_v$.
+
+\begin{equation}
+L_v^{\mathrm{ideal}}=\frac{\omega_v}{s}
+\end{equation}
+\tagline{Ideal speed loop:} The idealized open-loop model has an integrator and the selected bandwidth.
+
+\begin{equation}
+L_v=C_vT_iP_v
+\end{equation}
+\tagline{Nominal cascaded speed loop:} The current loop is included in the speed-loop open-loop transfer function.
+
+\begin{equation}
+T_v=\frac{L_v}{1+L_v}
+\end{equation}
+\tagline{Speed response:} This is the nominal closed-loop transfer function from speed reference to load speed.
+
+\begin{equation}
+L_x=\frac{K_xT_v}{s}
+\end{equation}
+\tagline{Position loop:} The position loop uses a proportional controller. The factor $1/s$ converts load speed into angle.
+
+\begin{equation}
+T_x^{\mathrm{ideal,current}}=
+\frac{K_x\omega_v}{s^2+\omega_vs+K_x\omega_v}
+\end{equation}
+\tagline{Position response:} The ideal current-loop approximation gives the nominal second-order position response.
+\clearpage
+\subsection{Nominal Loop Frequency Responses}
 \[
-P_v=\frac{N}{Js+B},\quad C_v=\frac{\omega_v(Js+B)}{Ns},
-\quad \boxed{K_{pv}=\frac{J\omega_v}{N},\ K_{iv}=\frac{B\omega_v}{N}}
+\omega=2\pi f,\qquad f=\frac{\omega}{2\pi},
+\qquad
+|L(j\omega_{0})|=1,\qquad
+20\log_{10}\!\frac{|T(j\omega_{\rm BW})|}{|T(0)|}=-3.
 \]
-\[
-L_v^{ideal}=\frac{\omega_v}s,\quad L_v=C_vT_iP_v,\quad
-T_v=\frac{L_v}{1+L_v},\quad L_x=\frac{K_xT_v}s
-\]
-\[
-T_x^{ideal\ current}=\frac{K_x\omega_v}{s^2+\omega_vs+K_x\omega_v}
-\]
-\moduleimage{cascade_bode}{104mm}
-\tagline{Readout:} Open-loop crossover: 0 dB. Closed-loop bandwidth: $-3$ dB. Frequency axes: rad/s; $\omega=2\pi f$.
+\IfFileExists{figures/bandwidth_table.tex}{\input{figures/bandwidth_table}}{}
+\moduleimage{cascade_bode}{140mm}
+\tagline{Readout:} Open-loop crossover: 0 dB. Closed-loop bandwidth: $-3$ dB. Frequency axes in Hz. Markers include angular frequency in rad/s.
 \tagline{Qualification:} Nominal LTI curves exclude gravity, saturation and residual back-EMF coupling. Targets are not actuator feasibility claims. Position P does not perform pole cancellation.
+
+
+

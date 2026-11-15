@@ -1,14 +1,36 @@
-\section{Simulink Time-Domain Results}
-\tagline{Latest saved Model.slx; fresh 12 s simulation. Same time axis for all signals.}
-\[
-\theta_r=\{\pi/2,\pi,3\pi/2,2\pi\}\ \mathrm{rad},
-\qquad \Delta t=3\ \mathrm{s}
-\]
-\[
-|\omega_r|\leq2\ \mathrm{rad/s},\qquad
-|\tau_{cmd}|\leq1.8/N\ \mathrm{N\,m},\qquad
-\theta_w=\pi/2+0.1
-\]
-\moduleimage{simulation_tracking}{180mm}
-\tagline{Readout:} Contact prevents further position tracking; the resulting position error is expected under torque saturation. Compare motor torque only with motor-side command. Gear output and wall resistance are load-side torques.
-\tagline{Data:} Direct Simulink signal logging; no synthetic time traces. CSV: \texttt{figures/simulation\_tracking.csv}. Full-rate logging is retained in \texttt{work/time\_traces.mat}.
+\section{Bilateral Simulation Time Histories}\label{sec:bilateral-results}
+\IfFileExists{figures/bilateral_tracking.png}{
+\moduleimage{bilateral_tracking}{158mm}
+\tagline{Signals.} Angles are load-side. The master motor command and motor torque are both referred to the master joint. Wall torque and RFOB resistance use the positive resistance convention.
+\tagline{Readout.} With slave velocity-PI clamping, wall resistance falls from
+about $1.82$ N m and settles at $0.1084$ N m. At $t=6$ s both angles
+are about $1.6925$ rad. The wall threshold is $1.6708$ rad, so the
+remaining penetration of $0.0217$ rad agrees with the static spring torque.
+The resulting reflected master torque is about $-0.0271$ N m.
+\par\tagline{Data.} Six-second simulation of the saved bilateral model. \par Common-grid log: \texttt{figures/bilateral\_tracking.csv}.
+}{
+\tagline{Recorded single-joint baseline.}
+\moduleimage{simulation_tracking}{145mm}
+The curves show the recorded single-joint angle, speed, shaft torque and wall resistance. The bilateral trace requires a run of \texttt{work/update\_figures.m}.
+}
+
+\subsection{Slave Speed PI Anti-Windup}
+{\small
+In the wall-contact test, the operator applies $+1$ N m to the master
+for $2$ s. The recovery delay is measured from the slave speed error
+crossing zero toward negative values until the PI output leaves its
+positive torque limit. Values are approximate Scope readings.
+\par}
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Anti-windup setting & Recovery delay \\ \midrule
+Disabled & $\approx 1.8$ s \\
+Back-calculation ($K_b=5.23$) & $\approx 0.6$ s \\
+Clamping & No visible delay at the plotted scale \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small With clamping, wall torque starts to fall earlier and settles at the
+residual contact equilibrium shown above.\par}

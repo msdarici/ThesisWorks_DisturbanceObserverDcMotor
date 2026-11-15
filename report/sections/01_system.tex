@@ -3,22 +3,29 @@
 {\large One-DOF Teleoperation Development Notebook}\\[2mm]
 {\small Progress review: 1 November 2026 \quad|\quad Repository baseline: 10d2988}
 \end{center}
-\section{Architecture and Coordinate Convention}
-\tagline{Current stage: single-axis vertical-plane plant. Master--slave and observers: next stage.}
+\section{System Architecture}\label{sec:architecture}
+\par\smallskip
+{\small
+\tagline{Stage 1.} Simulink tests cover the single-joint model, the slave RFOB
+and two-channel bilateral control during free motion, wall contact and
+operator release. Stage 2 will evaluate four-channel control and
+communication delay.\par}
+
+
 \begin{center}
-\begin{tikzpicture}[>=Stealth,box/.style={draw=accent,rounded corners,align=center,minimum height=11mm,font=\small},node distance=5mm]
-\node[box] (r) {Position\\reference};
-\node[box,right=of r] (c) {Position P\\Speed PI};
-\node[box,right=of c] (m) {Current PI\\DC-equivalent motor};
-\node[box,right=of m] (g) {Ideal gear\\$N$};
-\node[box,right=of g] (l) {Link\\$J,\theta,\omega$};
-\draw[->] (r)--(c);\draw[->] (c)--(m);\draw[->] (m)--(g);\draw[->] (g)--(l);
-\node[box,below=10mm of l] (e) {Unilateral wall\\$\tau_e(\theta,\omega)$};
-\draw[->] (l)--(e);\draw[->] (e.west)-|([xshift=-5mm]l.south);
-\draw[->] (l.north)--++(0,8mm)-|(c.north) node[pos=.3,above,font=\small] {load angle / speed feedback};
-\end{tikzpicture}
+\includegraphics[width=\linewidth,height=65mm,keepaspectratio]{figures/1_MasterSlaveModel_1217_15112026.png}
+\par{\small Master--slave control architecture}
 \end{center}
+
 \begin{center}
+\includegraphics[width=\linewidth,height=49mm,keepaspectratio]{figures/simulink_overview.png}
+\par{\small Top-level Simulink model}
+\end{center}
+
+\begin{center}
+\begin{minipage}[t]{.47\linewidth}
+\centering
+\vspace{0pt}\resizebox{!}{49mm}{%
 \begin{tikzpicture}[>=Stealth,scale=1.1]
 \draw[->] (0,0)--(2.1,0) node[right]{$+X$};
 \draw[->] (0,0)--(0,2.1) node[above]{$+Z$};
@@ -26,17 +33,21 @@
 \draw[very thick,accent,dashed] (0,0)--(-.95,1.35);
 \draw[->] (0,1) arc[start angle=90,end angle=125,radius=1] node[midway,above left]{$+\theta$};
 \node at (.65,-.4) {$\mathbf e_q=-\mathbf e_Y$};
-\node[align=left] at (4,1.1) {$\theta=0$: link along $+Z$\\$\theta>0$: tilts toward $-X$\\Motion plane: $XZ$\\Gravity: $[0,0,-g]$};
-\end{tikzpicture}
+\end{tikzpicture}}
+\par\smallskip
+{\small\textbf{Coordinate convention}\par
+$\theta=0$ along $+Z$. Positive rotation tilts toward $-X$.\par
+Motion plane $XZ$, gravity along $-Z$.}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{.47\linewidth}
+\centering
+\IfFileExists{figures/simscape_zero.png}{%
+\vspace{0pt}\includegraphics[width=\linewidth,height=49mm,keepaspectratio]{figures/simscape_zero.png}
+\par\smallskip
+{\small\textbf{Simscape Multibody}\par Upright pose at $\theta=0^\circ$.}
+}{%
+\vspace{0pt}\fbox{\parbox[c][38mm][c]{.88\linewidth}{\centering
+Simscape Multibody\\ Upright pose at $\theta=0^\circ$}}}
+\end{minipage}
 \end{center}
-\[
-\mathbf r_c(\theta)=l_c[-\sin\theta,\ 0,\ \cos\theta]^T,
-\quad\tau_g=(\mathbf r_c\times m\mathbf g)\cdot\mathbf e_q=mgl_c\sin\theta
-\]
-\begin{center}\begin{tabular}{llll}\params
-$L$ & $0.150$ & m & Agreed target\\
-$w,h$ & $0.020,\ 0.010$ & m & Assumed solid link\\
-$\rho$ & $1240$ & kg/m$^3$ & Assumed PLA\\
-$g$ & $9.81$ & m/s$^2$ & Model constant\\
-\bottomrule\end{tabular}\end{center}
-\tagline{Scope:} Geometry and physical motor ratings remain to be validated. Simscape is presently used with prescribed angle input.

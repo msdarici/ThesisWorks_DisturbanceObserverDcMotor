@@ -1,0 +1,19 @@
+\section{Disturbance Observer (DOB)}
+Using nominal load-side inertia $J_n$ and applied drive torque $u=N\tau_{\rm motor}$,
+\[
+J_n\dot\omega=u-d,\qquad
+\hat d=Q_d(s)u-J_n s Q_d(s)\omega,\qquad
+Q_d(s)=\frac{\omega_d}{s+\omega_d}.
+\]
+The estimate groups friction, gravity, interaction and nominal-model error.
+In DOB-based acceleration control the compensation enters at the load-side
+torque command, $u^{\rm ref}=J_n\ddot\theta^{\rm ref}+\hat d$.
+\moduleimage{DOB_ErayBaran}{57mm}
+{\small Reference diagram from Baran (2010), Fig.~2.1.\par}
+\subsection{Motor-Side Torque Residual}
+\input{figures/dob_torque_balance}
+Here $q_m$ is the motor shaft angle, $J_{n,m}$ is the nominal inertia
+referred to that shaft, and $g_{\mathrm{DOB}}$ is the filter pole in rad/s.
+With $J_{n,m}\ddot q_m=K_t i+\tau_{d,m}$, the output is $-\hat\tau_{d,m}$.
+This is $\hat d_m$ under the resistance convention above.
+

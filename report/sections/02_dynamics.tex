@@ -3,32 +3,45 @@
 $m=\rho Lwh$ & $0.0372$ & kg & Calculated\\
 $l_c=L/2$ & $0.075$ & m & Calculated\\
 $J_l$ & $2.8024\times10^{-4}$ & kg m$^2$ & Calculated geometry\\
-$J_m$ & $8.5\times10^{-8}$ & kg m$^2$ & Legacy motor parameter\\
-$J_g$ & $4.0\times10^{-8}$ & kg m$^2$ & Gear catalog, input side\\
+$J_m$ & $8.5\times10^{-8}$ & kg m$^2$ & Motor parameter\\
+$J_g$ & $4.0\times10^{-8}$ & kg m$^2$ & Gear catalog\\
 $N$ & $69255/208\approx332.9567$ & -- & GP 22 C, nominal 333:1\\
 $B_m$ & $5\times10^{-6}$ & N m s/rad & Existing model assumption\\
-$B_g$ & $0$ & N m s/rad & Load-side gear friction off\\
 \bottomrule\end{tabular}\end{center}
-\[
-J_l=\frac{m}{12}(L^2+w^2)+ml_c^2,\qquad
+\begin{equation}
+J_l=2.8024\times10^{-4}\ \mathrm{kg\,m^2}
+\end{equation}
+\tagline{Link inertia:} $J_l$ is the link inertia about the joint axis.
+
+\begin{equation}
 J=J_l+N^2(J_m+J_g)=0.0141378\ \mathrm{kg\,m^2}
-\]
-\[
-\omega_m=N\omega_l,\qquad\theta_m=N\theta_l,
-\qquad\tau_{l,m}=N\tau_m
-\]
+\end{equation}
+\tagline{Reflected inertia:} $J$ is the total load-side inertia after reflecting motor and gear inertia through the ratio $N$.
+
+\begin{equation}
+\omega_m=N\omega_l,\qquad \theta_m=N\theta_l
+\end{equation}
+\tagline{Kinematic conversion:} Motor speed and angle are related to the load-side variables by the ideal gear ratio.
+
+\begin{equation}
+\tau_{l,m}=N\tau_m
+\end{equation}
+\tagline{Torque conversion:} Motor torque is multiplied by $N$ when expressed at the load side.
 \moduleimage{module_gear}{35mm}
-\[
-\tau_{f,m}=B_m\omega_m,
-\qquad N\tau_{f,m}=N^2B_m\omega_l
-\]
-\[
+\begin{equation}
+\tau_{f,m}=B_m\omega_m
+\end{equation}
+\tagline{Motor friction:} $B_m$ is the viscous friction coefficient at the motor shaft.
+
+\begin{equation}
 B=N^2B_m+B_g=0.554301\ \mathrm{N\,m\,s/rad}
-\]
+\end{equation}
+\tagline{Equivalent damping:} $B$ is the total load-side viscous damping, including gearbox damping $B_g$.
 \begin{center}\includegraphics[trim=700bp 0 0 0,clip,height=48mm]{figures/module_friction.png}\end{center}
-\[
+\begin{equation}
 \boxed{J\ddot\theta+B\dot\theta=N\tau_m+mgl_c\sin\theta-r_e}
-\]
+\end{equation}
+\tagline{Link dynamics:} The balance includes inertia, viscous damping, motor torque, gravity torque and reaction torque.
+\tagline{Symbols:} $m$ is link mass; $L,w,h$ are link dimensions; $\rho$ is density; $l_c$ is the centre-of-mass distance; $J_m,J_g$ are motor and gear inertia; $N$ is the gear ratio; $B_m,B_g$ are motor and gearbox damping; $\theta,\omega$ are link angle and speed; $\tau_m$ is motor torque; $r_e$ is reaction torque; and $g$ is gravitational acceleration.
 \tagline{Friction:} Viscous motor friction is active; Coulomb and breakaway parameters are zero. No extra $N^2$ block is required in the implemented friction path.
 \tagline{Gear idealization:} $\eta_{model}=1$. Catalog maximum efficiency 49\%, backlash and operating losses are not simulated. Catalog source: maxon GP 22 C, March 2025, pp. 421--422.
-

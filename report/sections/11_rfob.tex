@@ -1,0 +1,15 @@
+\section{Reaction Force Observer (RFOB)}
+For slave wall resistance $r_e\geq 0$, write the joint balance and its filtered estimate as
+\[
+J\dot\omega_s=u_s+\tau_{g,s}-B\omega_s-r_e,
+\qquad
+\hat r_e=Q_r(s)(u_s+\tau_{g,s}-B\omega_s)-JsQ_r(s)\omega_s,
+\quad Q_r(s)=\frac{\omega_r}{s+\omega_r}.
+\]
+Both branches use the same filter. The saved slave model uses $f_r=20$ Hz ($\omega_r=125.66$ rad/s). When the input is net gear torque, the
+motor friction term is already included in that signal. Subtract any remaining
+load-side friction once. Compare $\hat r_e$ with the simulated wall resistance.
+\moduleimage{RFOB_ErayBaran}{72mm}
+{\small Reference diagram from Baran (2010), Fig.~2.2.\par}
+
+

@@ -1,9 +1,9 @@
 \section{Motor and Cascaded Controller Modules}
 \begin{center}\begin{tabular}{llll}\params
-$R$ & $5.3$ & $\Omega$ & Legacy motor parameter\\
-$L_a$ & $0.14\times10^{-3}$ & H & Legacy motor parameter\\
-$K_t$ & $9.32\times10^{-3}$ & N m/A & Legacy motor parameter\\
-$K_e$ & $1/(1020\,2\pi/60)$ & V s/rad & Legacy motor parameter\\
+$R$ & $5.3$ & $\Omega$ & Motor parameter\\
+$L_a$ & $0.14\times10^{-3}$ & H & Motor parameter\\
+$K_t$ & $9.32\times10^{-3}$ & N m/A & Motor parameter\\
+$K_e$ & $1/(1020\,2\pi/60)$ & V s/rad & Motor parameter\\
 $V_{lim}$ & $24$ & V & Voltage saturation\\
 $\tau_{l,lim}$ & $1.8$ & N m & Continuous gear rating\\
 $\tau_{m,lim}$ & $1.8/N=0.005406$ & N m & Provisional command limit\\
@@ -22,7 +22,7 @@ i_r=\frac{\operatorname{sat}_{[-\tau_{m,lim},\tau_{m,lim}]}(\tau_{cmd}+\tau_{ff}
 \]
 \moduleimage{module_control}{37mm}
 \tagline{Reported experiment:} Saved position-output speed clamp $\pm2$ rad/s; added rate limiter removed after excessive position overshoot.
-\tagline{Limits:} $2$ rad/s implies about $6359$ motor rpm; gear catalog continuous input limit is $8000$ rpm ($2.52$ load rad/s). Exact motor continuous/peak torque is unverified. Speed PI anti-windup is off; current PI uses back-calculation.
-\tagline{Provenance:} Images show the latest saved model. Speed PI output limit is $\pm G1.tauMax/G1.N$; position P output limit is $\pm2$ rad/s.
+\tagline{Limits:} $2$ rad/s implies about $6359$ motor rpm; gear catalog continuous input limit is $8000$ rpm ($2.52$ load rad/s). The slave speed PI uses clamping; the current PI uses back-calculation.
+
 
 
