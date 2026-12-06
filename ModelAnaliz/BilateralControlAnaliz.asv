@@ -1,0 +1,3 @@
+data = out.SlaveMasterPozHiz;
+data.get
+plot(out.SlaveMasterPozHiz);
