@@ -6,11 +6,12 @@ G1 = struct('N',69255/208, ...
             'eta',1, ... % ideal model assumption; NOT catalog efficiency
             'Jg',0.4e-7, ... % catalog 0.4 g*cm^2 -> kg*m^2
             'Bg',0, ...
-            'Bv',0, ... % load-side viscous friction, not identified
-            'Fc',0, ... % load-side Coulomb friction disabled
-            'Fs',0, ... % load-side breakaway friction disabled
+            'Bv',0.018, ... % load-side viscous friction
+            'Fc',0.018, ... % load-side Coulomb friction
+            'Fs',0.027, ... % load-side breakaway friction
             'ws',0.1, ... % inactive friction-model shape setting, rad/s
             'we',0.05); % inactive smoothing setting, rad/s
+
 G1.Fstr = G1.Fs - G1.Fc;
 
 % Catalog reference data; these do not impose model limits or losses.
