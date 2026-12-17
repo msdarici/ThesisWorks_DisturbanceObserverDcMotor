@@ -1,6 +1,6 @@
-% Tek giris: tum bilesen parametrelerini ve kontrolcu hesaplarini yukler.
-% GP 22 C ve link parametreleri components dosyalarindan yuklenir.
+%% Tek giris: tum bilesen parametrelerini ve kontrolcu hesaplarini yukler.
 thesisRoot = fileparts(mfilename('fullpath'));
+
 %% Motor Parametreleri tanimlaniyor.
 run(fullfile(thesisRoot,'components','motor_parameters.m'));
 
@@ -29,6 +29,9 @@ run(fullfile(thesisRoot,'components','controller_parameters.m'));
 
 %% RFOB parametreleri tanimlaniyor
 run(fullfile(thesisRoot,'components','rfob_parameters.m'));
+
+%% DOB parametreleri tanimlaniyor
+run(fullfile(thesisRoot,'components','dob_parameters.m'));
 
 clear thesisRoot
 
